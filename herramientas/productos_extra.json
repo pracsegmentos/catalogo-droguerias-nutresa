@@ -1,0 +1,20 @@
+[
+  {"codigo": "1083429", "nombre": "Gomas Cúrcuma HAKA 12 uds x 144 g", "categoria": "Gomas", "marca": "Haka", "nota": "Nuevo"},
+  {"codigo": "1095574", "nombre": "Galletas TOSH Zero Vainilla 6x2", "categoria": "Galletas", "marca": "Tosh", "nota": "Nuevo"},
+  {"codigo": "1095575", "nombre": "Galletas TOSH Zero Chocolate 6x2", "categoria": "Galletas", "marca": "Tosh", "nota": "Nuevo"},
+  {"codigo": "1037302", "nombre": "Rigati MONTICELLO Sin Gluten x 400g", "categoria": "Pastas Secas", "marca": "Monticello"},
+  {"codigo": "1037303", "nombre": "Spaghetti MONTICELLO Sin Gluten x 400g", "categoria": "Pastas Secas", "marca": "Monticello"},
+  {"codigo": "2018029", "nombre": "Aceite de Oliva con Ajo MONTICELLO x 250ml", "categoria": "Aceites", "marca": "Monticello"},
+  {"codigo": "2018030", "nombre": "Aceite de Oliva con Albahaca MONTICELLO x 250ml", "categoria": "Aceites", "marca": "Monticello"},
+  {"codigo": "2017202", "nombre": "Orégano en Sobre BADIA 14.2g", "categoria": "Especias", "marca": "Badia"},
+  {"codigo": "2017219", "nombre": "Albahaca BADIA 21.3g", "categoria": "Especias", "marca": "Badia"},
+  {"codigo": "2017348", "nombre": "Té de Manzanilla BADIA x 10 bolsitas", "categoria": "Aromáticas e Infusiones", "marca": "Badia"},
+  {"codigo": "2017469", "nombre": "Té de Menta BADIA x 10 bolsitas", "categoria": "Aromáticas e Infusiones", "marca": "Badia"},
+  {"codigo": "1043220", "nombre": "Infusión TOSH Surtida x 80 sobres", "categoria": "Aromáticas e Infusiones", "marca": "Tosh"},
+  {"codigo": "2031247", "nombre": "Infusión TOSH Mango Coco x 20 sobres", "categoria": "Aromáticas e Infusiones", "marca": "Tosh"},
+  {"codigo": "2031245", "nombre": "Infusión TOSH Frutos Rojos x 10 sobres", "categoria": "Aromáticas e Infusiones", "marca": "Tosh"},
+  {"codigo": "1045461", "nombre": "Barra TOSH Arándanos x 12 und x 32g", "categoria": "Barras de Cereal", "marca": "Tosh"},
+  {"codigo": "1078015", "nombre": "Barra TOSH Crema de Maní Cereal x 6 und x 25g", "categoria": "Barras de Cereal", "marca": "Tosh"},
+  {"codigo": "1078018", "nombre": "Barra TOSH Crema de Maní Crunch x 6 und x 22g", "categoria": "Barras de Cereal", "marca": "Tosh"},
+  {"codigo": "1022154", "nombre": "Pasabocas TOSH Arándanos x 300g", "categoria": "Pasabocas", "marca": "Tosh"}
+]
