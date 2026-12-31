@@ -40,6 +40,7 @@ por_codigo = {}
 for r in rows:
     if r[4]: continue  # precios por oficina de ventas: no aplican
     if not (fecha(r[13]) <= hoy <= fecha(r[14])): continue
+    if not num(r[24]): continue  # filas con PV vacío o en 0 no cuentan
     por_codigo.setdefault(r[2], []).append(r)
 
 NIVELES = [
