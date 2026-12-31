@@ -1,4 +1,4 @@
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL_CACHE = `droguerias-shell-${VERSION}`;
 const IMG_CACHE = `droguerias-imgs-${VERSION}`;
 
