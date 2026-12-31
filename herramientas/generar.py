@@ -10,6 +10,7 @@ Precio para cadenas de droguerías (hoja BD), del más específico al más gener
   2. Descr.GClt = "Cadenas de Farmacias"
   3. Descr.CDis = "Grandes Cadenas" (las cadenas de droguerías están en este canal)
   4. Precio general (sin canal, grupo ni segmento)
+  5. Droguerías / Farmacias independientes (se marca con la nota "Solo droguerías")
 Si hay varias filas en el mismo nivel, se toma la de "Válido de" más reciente.
 PV = columna PV; PSP = PSP o PSP1, redondeado a la centena.
 Los productos sin precio en ningún nivel quedan fuera y se listan en pantalla.
@@ -48,12 +49,14 @@ NIVELES = [
     lambda r: r[9] == "Cadenas de Farmacias" and not r[11],
     lambda r: r[7] == "Grandes Cadenas" and not r[9] and not r[11],
     lambda r: not any(r[i] for i in (6, 8, 10, 11)),
+    # Último recurso: precio solo para droguerías / farmacias independientes
+    lambda r: r[9] in ("Droguerías", "Farmacias Indepen AU", "Farmacias Indepen TR", "Droguerías de Retail") and not r[11],
 ]
 
 salida, sin_precio = [], []
 for p in cat:
     fila = None
-    for nivel in NIVELES:
+    for n_nivel, nivel in enumerate(NIVELES):
         m = [r for r in por_codigo.get(p["codigo"], []) if nivel(r)]
         if m:
             fila = max(m, key=lambda r: fecha(r[13]))
@@ -62,6 +65,8 @@ for p in cat:
         sin_precio.append(f'{p["codigo"]} {p["nombre"]}')
         continue
     q = dict(p)
+    if n_nivel == len(NIVELES) - 1:
+        q["nota"] = "Solo droguerías"
     q["precio_empresa_cliente"] = round(num(fila[24]))
     psp = num(fila[26]) or num(fila[27])
     q["precio_sugerido_publico"] = int(round(psp / 100) * 100) if psp else None

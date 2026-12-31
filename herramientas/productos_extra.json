@@ -92,5 +92,16 @@
   {"codigo": "1080586", "nombre": "Yupis Picantikos 39g", "categoria": "Snacks Yupi", "marca": "Yupis"},
   {"codigo": "1080592", "nombre": "Yupis Salados 110g", "categoria": "Snacks Yupi", "marca": "Yupis"},
   {"codigo": "1081898", "nombre": "Kaseritas Sal Marina 115g", "categoria": "Snacks Yupi", "marca": "Kaseritas"},
-  {"codigo": "1081900", "nombre": "Kaseritas Limón Pimienta 115g", "categoria": "Snacks Yupi", "marca": "Kaseritas"}
+  {"codigo": "1081900", "nombre": "Kaseritas Limón Pimienta 115g", "categoria": "Snacks Yupi", "marca": "Kaseritas"},
+  {"codigo": "1081810", "nombre": "Galletas FESTIVAL Chocolate 6x4", "categoria": "Galletas", "marca": "Festival"},
+  {"codigo": "1081811", "nombre": "Galletas FESTIVAL Vainilla 6x4", "categoria": "Galletas", "marca": "Festival"},
+  {"codigo": "1082571", "nombre": "Galletas FESTIVAL Limón 6x4", "categoria": "Galletas", "marca": "Festival"},
+  {"codigo": "1082572", "nombre": "Galletas FESTIVAL Fresa 6x4", "categoria": "Galletas", "marca": "Festival"},
+  {"codigo": "1038784", "nombre": "Galletas FESTIVAL Recreo 12x6 (648g)", "categoria": "Galletas", "marca": "Festival"},
+  {"codigo": "1011172", "nombre": "Galletas FESTIVAL Surtida 12x6", "categoria": "Galletas", "marca": "Festival"},
+  {"codigo": "1071234", "nombre": "Galletas FESTIVAL Minichips Chocolate ristra x 12", "categoria": "Galletas", "marca": "Festival"},
+  {"codigo": "1055641", "nombre": "Galletas DUX Original 9x3", "categoria": "Galletas", "marca": "Dux"},
+  {"codigo": "1089255", "nombre": "Galletas DUX Integral 9x3", "categoria": "Galletas", "marca": "Dux"},
+  {"codigo": "1029564", "nombre": "Galletas DUX Rellena de Queso 6x24", "categoria": "Galletas", "marca": "Dux"},
+  {"codigo": "1084633", "nombre": "Galletas DUX Rellena Caramelo Salado 6x4", "categoria": "Galletas", "marca": "Dux"}
 ]
