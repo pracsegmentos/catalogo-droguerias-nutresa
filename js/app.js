@@ -34,6 +34,21 @@ function poblarFiltros() {
 
 const MARCAS_DESTACADAS = ["Bénet", "Haka", "Naturela"];
 
+// Sección especial al inicio del catálogo. Cada grupo es una sub-sección.
+const marcaEs = (p, m) => (p.marca || "").toLowerCase() === m.toLowerCase();
+const SNACKERMANIA = {
+  titulo: "Snackermanía",
+  lema: "¡Lleva tu snack favorito!",
+  grupos: [
+    { titulo: "Jet", incluye: (p) => marcaEs(p, "Jet") },
+    { titulo: "Jumbo", incluye: (p) => marcaEs(p, "Jumbo") },
+    { titulo: "La Especial", incluye: (p) => marcaEs(p, "La Especial") },
+    { titulo: "Festival", incluye: (p) => marcaEs(p, "Festival") },
+    { titulo: "Dux", incluye: (p) => marcaEs(p, "Dux") },
+    { titulo: "Tosh Galletas", incluye: (p) => marcaEs(p, "Tosh") && p.categoria === "Galletas" },
+  ],
+};
+
 function productosFiltrados() {
   const texto = state.filtroTexto.trim().toLowerCase();
   return state.productos.filter((p) => {
@@ -70,6 +85,20 @@ function porCategorias(productos) {
 
 function agruparProductos(lista) {
   const grupos = [];
+  const porNombre = (a, b) => (a.nombre || "").localeCompare(b.nombre || "", "es");
+
+  const enSnack = new Set();
+  const subSnack = SNACKERMANIA.grupos
+    .map((g) => {
+      const productos = lista.filter((p) => !enSnack.has(p) && g.incluye(p)).sort(porNombre);
+      productos.forEach((p) => enSnack.add(p));
+      return { titulo: g.titulo, productos };
+    })
+    .filter((g) => g.productos.length);
+  if (subSnack.length) {
+    grupos.push({ titulo: SNACKERMANIA.titulo, especial: true, subcategorias: subSnack });
+  }
+  lista = lista.filter((p) => !enSnack.has(p));
 
   MARCAS_DESTACADAS.forEach((marca) => {
     const productos = lista.filter((p) => (p.marca || "").toLowerCase() === marca.toLowerCase());
@@ -130,6 +159,30 @@ function render() {
 
   container.innerHTML = grupos
     .map((g) => {
+      if (g.especial) {
+        const total = g.subcategorias.reduce((sum, sc) => sum + sc.productos.length, 0);
+        const subHtml = g.subcategorias
+          .map(
+            (sc) => `
+          <div class="subbloque">
+            <h3 class="subbloque-titulo">${sc.titulo} <span class="bloque-count">${sc.productos.length}</span></h3>
+            <div class="grid">${sc.productos.map(tarjetaHtml).join("")}</div>
+          </div>
+        `
+          )
+          .join("");
+        return `
+    <section class="bloque bloque-snack">
+      <div class="snack-banner">
+        <h2 class="snack-titulo">${g.titulo}</h2>
+        <span class="snack-lema">${SNACKERMANIA.lema}</span>
+        <span class="snack-count">${total} productos</span>
+      </div>
+      <div class="snack-franja" aria-hidden="true"></div>
+      ${subHtml}
+    </section>
+  `;
+      }
       if (g.destacado) {
         const total = g.subcategorias.reduce((sum, sc) => sum + sc.productos.length, 0);
         const subHtml = g.subcategorias
